@@ -589,7 +589,7 @@ a {
 /* ——— Преимущества (после hero) ——— */
 .benefits {
   position: relative;
-  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(4.5rem, 11vw, 8.5rem) clamp(1.25rem, 4vw, 3rem);
   background: var(--benefits-bg);
   color: var(--benefits-ink);
   scroll-margin-top: 5rem;
@@ -602,7 +602,7 @@ a {
 }
 
 .benefits__title {
-  margin: 0 0 clamp(2.25rem, 4.5vw, 3.25rem);
+  margin: 0 0 clamp(2.75rem, 5.5vw, 4rem);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(1.35rem, 2.5vw, 1.75rem);
@@ -615,15 +615,14 @@ a {
 .benefits__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.25rem, 4vw, 3.25rem) clamp(2rem, 3.5vw, 3rem);
+  gap: clamp(3rem, 5.5vw, 4.5rem) clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .benefits__item {
   display: flex;
   align-items: center;
-  gap: clamp(1.35rem, 2.5vw, 1.85rem);
-  min-height: clamp(4.5rem, 8vw, 5.75rem);
-  padding-block: clamp(0.35rem, 1vw, 0.65rem);
+  gap: clamp(1.65rem, 3vw, 2.35rem);
+  padding-block: clamp(0.5rem, 1.25vw, 1rem);
 }
 
 .benefits__icon {
@@ -648,7 +647,7 @@ a {
   margin: 0;
   font-size: clamp(1.0625rem, 1.65vw, 1.25rem);
   font-weight: 500;
-  line-height: 1.6;
+  line-height: 1.72;
   color: rgba(44, 42, 40, 0.92);
 }
 
@@ -674,6 +673,7 @@ a {
 @media (max-width: 960px) {
   .benefits__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.75rem, 5vw, 3.75rem) clamp(2rem, 4vw, 3rem);
   }
 }
 
