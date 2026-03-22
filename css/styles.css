@@ -327,7 +327,7 @@ a {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
-  gap: 1rem;
+  gap: 0;
   padding-bottom: 0.25rem;
 }
 
@@ -335,34 +335,83 @@ a {
   animation-delay: 0.55s;
 }
 
-/* Play: колонка справа в сетке, крупный размер */
+/* Play: кольцо с текстом + внутренний круг */
 .hero__play {
   position: relative;
   flex-shrink: 0;
-  width: clamp(104px, 13vw, 140px);
-  height: clamp(104px, 13vw, 140px);
+  width: clamp(136px, 16vw, 176px);
+  height: clamp(136px, 16vw, 176px);
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.42);
+  background: transparent;
   color: #fff;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
-  transition: background 0.3s ease, transform 0.35s var(--ease-out), box-shadow 0.35s ease;
+  overflow: visible;
+  box-shadow: none;
+  transition: transform 0.35s var(--ease-out), filter 0.3s ease;
 }
 
 .hero__play:hover {
-  background: rgba(0, 0, 0, 0.58);
   transform: scale(1.05);
-  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
+  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45));
 }
 
 .hero__play:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.8);
-  outline-offset: 3px;
+  outline-offset: 4px;
+}
+
+.hero__play-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hero__play-orbit-spin {
+  transform-origin: center;
+  animation: heroPlayOrbitSpin 28s linear infinite;
+}
+
+.hero__play-orbit-text {
+  font-family: var(--font-ui);
+  font-size: 9.25px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: rgba(255, 252, 247, 0.95);
+  text-rendering: geometricPrecision;
+}
+
+@keyframes heroPlayOrbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__play-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+  transition: background 0.3s ease, box-shadow 0.35s ease;
+}
+
+.hero__play:hover .hero__play-inner {
+  background: rgba(0, 0, 0, 0.58);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.45);
 }
 
 .hero__play-ring {
@@ -380,28 +429,6 @@ a {
   flex-shrink: 0;
   display: block;
   transform: translate(-8%, -2px);
-}
-
-.hero__play-caption {
-  margin: 0;
-  max-width: 14rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-align: center;
-  line-height: 1.45;
-  color: rgba(255, 252, 247, 0.82);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
-}
-
-.hero__play-time {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.625rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: rgba(255, 252, 247, 0.55);
 }
 
 /* Появление контента */
@@ -488,19 +515,14 @@ a {
     flex-direction: row;
     justify-content: flex-start;
     align-items: center;
-    gap: 1.25rem;
+    gap: 0;
     padding-bottom: 0;
     width: 100%;
   }
 
-  .hero__play-caption {
-    text-align: left;
-    max-width: none;
-  }
-
   .hero__play {
-    width: clamp(88px, 24vw, 112px);
-    height: clamp(88px, 24vw, 112px);
+    width: clamp(118px, 30vw, 152px);
+    height: clamp(118px, 30vw, 152px);
   }
 }
 
@@ -522,6 +544,10 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .hero__bg {
+    animation: none;
+  }
+
+  .hero__play-orbit-spin {
     animation: none;
   }
 

@@ -72,14 +72,37 @@
 
         <aside class="hero__aside" data-reveal aria-label="Видео о производстве мебели">
           <button type="button" class="hero__play" id="heroPlay" aria-label="Посмотреть видео о производстве мебели">
-            <span class="hero__play-ring" aria-hidden="true"></span>
-            <svg class="hero__play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
+            <svg class="hero__play-orbit" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <defs>
+                <path
+                  id="heroPlayTextPath"
+                  d="M 100,100 m 0,-88 a 88,88 0 1,1 0,176 a 88,88 0 1,1 0,-176"
+                />
+              </defs>
+              <g class="hero__play-orbit-spin">
+                <circle
+                  class="hero__play-orbit-track"
+                  cx="100"
+                  cy="100"
+                  r="88"
+                  fill="none"
+                  stroke="rgba(14, 12, 11, 0.94)"
+                  stroke-width="20"
+                />
+                <text class="hero__play-orbit-text">
+                  <textPath href="#heroPlayTextPath" startOffset="0%">
+                    ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ · ~1 МИН · ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ · ~1 МИН ·
+                  </textPath>
+                </text>
+              </g>
             </svg>
+            <span class="hero__play-inner">
+              <span class="hero__play-ring" aria-hidden="true"></span>
+              <svg class="hero__play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
+              </svg>
+            </span>
           </button>
-          <p class="hero__play-caption">
-            Посмотрите, как производится мебель <span class="hero__play-time">~1 мин</span>
-          </p>
         </aside>
       </div>
     </section>
