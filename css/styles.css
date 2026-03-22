@@ -309,9 +309,12 @@ a {
 }
 
 .btn__arrow {
-  width: 1.15em;
-  height: 1.15em;
-  flex-shrink: 0;
+  display: block;
+  width: 14px;
+  height: 14px;
+  max-width: 14px;
+  max-height: 14px;
+  flex: 0 0 14px;
   transition: transform 0.3s var(--ease-out);
 }
 
