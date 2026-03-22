@@ -31,8 +31,232 @@
 
   if (heroPlay) {
     heroPlay.addEventListener("click", () => {
-      // Заглушка: сюда можно подставить открытие модалки с video или переход на YouTube
       console.info("[Измерение] Видео: подключите URL в main.js");
     });
   }
+
+  /* ——— Калькулятор кухни ——— */
+  const QUIZ_STEPS = [
+    {
+      title: "Планировка кухни",
+      hint: "Выберите вариант, который ближе к вашему помещению — от этого зависит разброс по материалам и фурнитуре.",
+      name: "layout",
+    },
+    {
+      title: "Длина нижнего ряда",
+      hint: "Ориентировочная длина рабочей зоны по стене — для прикидки корпусов и столешницы.",
+      name: "length",
+    },
+    {
+      title: "Материал фасадов",
+      hint: "Разные покрытия по-разному влияют на итоговую стоимость гарнитура.",
+      name: "facade",
+    },
+    {
+      title: "Техника",
+      hint: "Встроенная техника и ниши под неё меняют глубину модулей и фурнитурные решения.",
+      name: "tech",
+    },
+  ];
+
+  const ESTIMATE_BASE = 185000;
+  const ESTIMATE_LAYOUT = { straight: 1, g: 1.12, u: 1.28, island: 1.22 };
+  const ESTIMATE_LENGTH = { s: 0.88, m: 1, l: 1.14, xl: 1.32 };
+  const ESTIMATE_FACADE = { mdf: 1, plastic: 0.92, enamel: 1.18, wood: 1.38, acrylic: 1.12 };
+  const ESTIMATE_TECH = { built: 42000, separate: 0, unknown: 15000 };
+
+  function computeEstimate() {
+    const layout = document.querySelector('input[name="layout"]:checked')?.value;
+    const length = document.querySelector('input[name="length"]:checked')?.value;
+    const facade = document.querySelector('input[name="facade"]:checked')?.value;
+    const tech = document.querySelector('input[name="tech"]:checked')?.value;
+    if (!layout || !length || !facade || !tech) return null;
+    const mid =
+      ESTIMATE_BASE *
+        ESTIMATE_LAYOUT[layout] *
+        ESTIMATE_LENGTH[length] *
+        ESTIMATE_FACADE[facade] +
+      ESTIMATE_TECH[tech];
+    const min = Math.round((mid * 0.88) / 1000) * 1000;
+    const max = Math.round((mid * 1.12) / 1000) * 1000;
+    return { min, max };
+  }
+
+  const openBtn = document.getElementById("openCalcModal");
+  const modal = document.getElementById("calcModal");
+  const backdrop = document.getElementById("calcModalBackdrop");
+  const closeBtn = document.getElementById("calcModalClose");
+  const panel = document.getElementById("calcModalPanel");
+  const bodyQuiz = document.getElementById("calcModalBodyQuiz");
+  const bodyLead = document.getElementById("calcModalBodyLead");
+  const bodyTimer = document.getElementById("calcModalBodyTimer");
+  const stepIndicator = document.getElementById("calcStepIndicator");
+  const quizTitle = document.getElementById("calcQuizTitle");
+  const quizHint = document.getElementById("calcQuizHint");
+  const stepEls = () => document.querySelectorAll(".calc-step");
+  const btnBack = document.getElementById("calcBtnBack");
+  const btnNext = document.getElementById("calcBtnNext");
+  const leadForm = document.getElementById("calcLeadForm");
+  const estimateText = document.getElementById("calcEstimateText");
+  const timerDisplay = document.getElementById("calcTimerDisplay");
+  const timerCloseBtn = document.getElementById("calcTimerClose");
+
+  let quizStep = 0;
+  let timerId = null;
+  let timerRemaining = 180;
+
+  function formatMmSs(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function stopTimer() {
+    if (timerId !== null) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+  }
+
+  function resetModalState() {
+    stopTimer();
+    quizStep = 0;
+    timerRemaining = 180;
+    if (timerDisplay) timerDisplay.textContent = formatMmSs(180);
+    document.querySelectorAll('.calc-modal input[type="radio"]').forEach((el) => {
+      el.checked = false;
+    });
+    if (leadForm) leadForm.reset();
+    stepEls().forEach((el, i) => {
+      el.hidden = i !== 0;
+    });
+    if (bodyQuiz) bodyQuiz.hidden = false;
+    if (bodyLead) bodyLead.hidden = true;
+    if (bodyTimer) bodyTimer.hidden = true;
+    updateQuizChrome();
+    if (btnBack) btnBack.disabled = true;
+    if (btnNext) btnNext.textContent = "Далее";
+  }
+
+  function updateQuizChrome() {
+    const meta = QUIZ_STEPS[quizStep];
+    if (stepIndicator) stepIndicator.textContent = `Шаг ${quizStep + 1} из ${QUIZ_STEPS.length}`;
+    if (quizTitle) quizTitle.textContent = meta.title;
+    if (quizHint) quizHint.textContent = meta.hint;
+    stepEls().forEach((el, i) => {
+      el.hidden = i !== quizStep;
+    });
+    if (btnBack) btnBack.disabled = quizStep === 0;
+    if (btnNext) btnNext.textContent = quizStep === QUIZ_STEPS.length - 1 ? "Рассчитать" : "Далее";
+  }
+
+  function showView(view) {
+    if (!panel) return;
+    if (view === "quiz") {
+      if (bodyQuiz) bodyQuiz.hidden = false;
+      if (bodyLead) bodyLead.hidden = true;
+      if (bodyTimer) bodyTimer.hidden = true;
+      panel.setAttribute("aria-labelledby", "calcQuizTitle");
+    } else if (view === "lead") {
+      if (bodyQuiz) bodyQuiz.hidden = true;
+      if (bodyLead) bodyLead.hidden = false;
+      if (bodyTimer) bodyTimer.hidden = true;
+      panel.setAttribute("aria-labelledby", "calcLeadTitle");
+      const est = computeEstimate();
+      if (estimateText) {
+        estimateText.textContent = est
+          ? `Предварительный диапазон: от ${est.min.toLocaleString("ru-RU")} до ${est.max.toLocaleString("ru-RU")} ₽ (не оферта).`
+          : "";
+      }
+      const nameInput = document.getElementById("calcLeadName");
+      if (nameInput) nameInput.focus();
+    } else if (view === "timer") {
+      if (bodyQuiz) bodyQuiz.hidden = true;
+      if (bodyLead) bodyLead.hidden = true;
+      if (bodyTimer) bodyTimer.hidden = false;
+      panel.setAttribute("aria-labelledby", "calcTimerHeading");
+    }
+  }
+
+  function openModal() {
+    if (!modal) return;
+    resetModalState();
+    modal.removeAttribute("hidden");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    const firstRadio = modal.querySelector('.calc-step[data-calc-step="0"] input[type="radio"]');
+    if (firstRadio) firstRadio.focus();
+    else if (closeBtn) closeBtn.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    stopTimer();
+    modal.setAttribute("hidden", "");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (openBtn) openBtn.focus();
+  }
+
+  function currentStepSelected() {
+    const name = QUIZ_STEPS[quizStep].name;
+    return Boolean(document.querySelector(`input[name="${name}"]:checked`));
+  }
+
+  if (openBtn && modal) {
+    openBtn.addEventListener("click", openModal);
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (backdrop) backdrop.addEventListener("click", closeModal);
+
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      if (!currentStepSelected()) {
+        btnNext.animate([{ transform: "translateX(0)" }, { transform: "translateX(-4px)" }, { transform: "translateX(4px)" }, { transform: "translateX(0)" }], { duration: 280 });
+        return;
+      }
+      if (quizStep < QUIZ_STEPS.length - 1) {
+        quizStep += 1;
+        updateQuizChrome();
+        return;
+      }
+      showView("lead");
+    });
+  }
+
+  if (btnBack) {
+    btnBack.addEventListener("click", () => {
+      if (quizStep <= 0) return;
+      quizStep -= 1;
+      updateQuizChrome();
+    });
+  }
+
+  if (leadForm) {
+    leadForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("calcLeadName")?.value?.trim();
+      const phone = document.getElementById("calcLeadPhone")?.value?.trim();
+      if (!name || !phone) return;
+      console.info("[Измерение] Заявка калькулятора", { name, phone, estimate: computeEstimate() });
+      showView("timer");
+      timerRemaining = 180;
+      if (timerDisplay) timerDisplay.textContent = formatMmSs(timerRemaining);
+      stopTimer();
+      timerId = window.setInterval(() => {
+        timerRemaining -= 1;
+        if (timerDisplay) timerDisplay.textContent = formatMmSs(Math.max(0, timerRemaining));
+        if (timerRemaining <= 0) stopTimer();
+      }, 1000);
+      if (timerCloseBtn) timerCloseBtn.focus();
+    });
+  }
+
+  if (timerCloseBtn) timerCloseBtn.addEventListener("click", closeModal);
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !modal || modal.hasAttribute("hidden")) return;
+    closeModal();
+  });
 })();

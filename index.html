@@ -55,7 +55,13 @@
           </p>
 
           <div class="hero__actions" data-reveal>
-            <a class="btn btn--primary btn--hero" href="#contacts">
+            <button
+              type="button"
+              class="btn btn--primary btn--hero"
+              id="openCalcModal"
+              aria-haspopup="dialog"
+              aria-controls="calcModal"
+            >
               <span>Рассчитать стоимость</span>
               <svg class="btn__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path
@@ -66,7 +72,7 @@
                   stroke-linejoin="round"
                 />
               </svg>
-            </a>
+            </button>
           </div>
         </div>
 
@@ -335,6 +341,185 @@
         </div>
       </div>
     </footer>
+
+    <div
+      class="calc-modal"
+      id="calcModal"
+      hidden
+      aria-hidden="true"
+      role="presentation"
+    >
+      <div class="calc-modal__backdrop" id="calcModalBackdrop" tabindex="-1" aria-hidden="true"></div>
+      <div
+        class="calc-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="calcQuizTitle"
+        id="calcModalPanel"
+      >
+        <button type="button" class="calc-modal__close" id="calcModalClose" aria-label="Закрыть окно">
+          <span aria-hidden="true"></span>
+        </button>
+
+        <div class="calc-modal__body" id="calcModalBodyQuiz">
+          <p class="calc-modal__eyebrow" id="calcStepIndicator">Шаг 1 из 4</p>
+          <h2 class="calc-modal__heading" id="calcQuizTitle">Планировка кухни</h2>
+          <p class="calc-modal__lead" id="calcQuizHint">
+            Выберите вариант, который ближе к вашему помещению — от этого зависит разброс по материалам и фурнитуре.
+          </p>
+
+          <div class="calc-step" data-calc-step="0">
+            <fieldset class="calc-fieldset">
+              <legend class="visually-hidden">Планировка</legend>
+              <div class="calc-options">
+                <label class="calc-option">
+                  <input type="radio" name="layout" value="straight" />
+                  <span class="calc-option__text">Прямая</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="layout" value="g" />
+                  <span class="calc-option__text">Г-образная</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="layout" value="u" />
+                  <span class="calc-option__text">П-образная</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="layout" value="island" />
+                  <span class="calc-option__text">С островом</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="calc-step" data-calc-step="1" hidden>
+            <fieldset class="calc-fieldset">
+              <legend class="visually-hidden">Длина нижнего ряда</legend>
+              <div class="calc-options">
+                <label class="calc-option">
+                  <input type="radio" name="length" value="s" />
+                  <span class="calc-option__text">До 2,5 м</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="length" value="m" />
+                  <span class="calc-option__text">2,5–3,5 м</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="length" value="l" />
+                  <span class="calc-option__text">3,5–4,5 м</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="length" value="xl" />
+                  <span class="calc-option__text">Больше 4,5 м</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="calc-step" data-calc-step="2" hidden>
+            <fieldset class="calc-fieldset">
+              <legend class="visually-hidden">Материал фасадов</legend>
+              <div class="calc-options">
+                <label class="calc-option">
+                  <input type="radio" name="facade" value="mdf" />
+                  <span class="calc-option__text">МДФ / ЛДСП</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="facade" value="plastic" />
+                  <span class="calc-option__text">Пластик</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="facade" value="enamel" />
+                  <span class="calc-option__text">Эмаль</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="facade" value="wood" />
+                  <span class="calc-option__text">Массив / шпон</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="facade" value="acrylic" />
+                  <span class="calc-option__text">Акрил</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="calc-step" data-calc-step="3" hidden>
+            <fieldset class="calc-fieldset">
+              <legend class="visually-hidden">Техника</legend>
+              <div class="calc-options">
+                <label class="calc-option">
+                  <input type="radio" name="tech" value="built" />
+                  <span class="calc-option__text">В основном встроенная</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="tech" value="separate" />
+                  <span class="calc-option__text">Отдельностоящая</span>
+                </label>
+                <label class="calc-option">
+                  <input type="radio" name="tech" value="unknown" />
+                  <span class="calc-option__text">Пока не определился</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="calc-modal__nav">
+            <button type="button" class="btn btn--ghost" id="calcBtnBack">Назад</button>
+            <button type="button" class="btn btn--primary" id="calcBtnNext">Далее</button>
+          </div>
+        </div>
+
+        <div class="calc-modal__body" id="calcModalBodyLead" hidden>
+          <p class="calc-modal__eyebrow">Контакты</p>
+          <h2 class="calc-modal__heading" id="calcLeadTitle">Предварительный расчёт готов</h2>
+          <p class="calc-modal__estimate" id="calcEstimateText" aria-live="polite"></p>
+          <p class="calc-modal__lead">
+            Отправьте ваши данные — менеджер свяжется с вами в течение 3 минут и уточнит детали по телефону.
+          </p>
+          <form class="calc-form" id="calcLeadForm" novalidate>
+            <label class="calc-field">
+              <span class="calc-field__label">Имя</span>
+              <input
+                type="text"
+                name="name"
+                id="calcLeadName"
+                class="calc-input"
+                autocomplete="name"
+                required
+                placeholder="Как к вам обращаться"
+              />
+            </label>
+            <label class="calc-field">
+              <span class="calc-field__label">Телефон</span>
+              <input
+                type="tel"
+                name="phone"
+                id="calcLeadPhone"
+                class="calc-input"
+                autocomplete="tel"
+                required
+                placeholder="+7 (___) ___-__-__"
+              />
+            </label>
+            <button type="submit" class="btn btn--primary calc-form__submit">Отправить</button>
+          </form>
+        </div>
+
+        <div class="calc-modal__body calc-modal__body--timer" id="calcModalBodyTimer" hidden>
+          <p class="calc-modal__eyebrow">Заявка принята</p>
+          <h2 class="calc-modal__heading" id="calcTimerHeading">Ожидайте звонка</h2>
+          <p class="calc-modal__lead">
+            Мы передали заявку менеджеру. Ориентировочное время ответа — в течение 3 минут.
+          </p>
+          <div class="calc-timer" aria-live="polite">
+            <span class="calc-timer__value" id="calcTimerDisplay">03:00</span>
+            <span class="calc-timer__label">осталось до конца окна обратного звонка</span>
+          </div>
+          <button type="button" class="btn btn--primary" id="calcTimerClose">Понятно</button>
+        </div>
+      </div>
+    </div>
 
     <script src="js/main.js"></script>
   </body>
