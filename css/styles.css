@@ -22,6 +22,11 @@
   --benefits-ink: #2c2a28;
   --benefits-icon: #9a734d;
   --benefits-icon-ring: rgba(26, 26, 28, 0.1);
+  /* Категории: белый блок, тёмный текст, карточки с затемнением */
+  --categories-bg: #ffffff;
+  --categories-ink: #1a1a1c;
+  --categories-overlay: rgba(18, 16, 15, 0.52);
+  --categories-overlay-hover: rgba(18, 16, 15, 0.38);
 }
 
 *,
@@ -579,6 +584,14 @@ a {
     animation: none;
   }
 
+  .categories__card:hover .categories__media {
+    transform: none;
+  }
+
+  .categories__card:hover {
+    transform: none;
+  }
+
   [data-reveal] {
     animation: none;
     opacity: 1;
@@ -657,6 +670,130 @@ a {
 }
 .benefits [data-reveal]:nth-child(6) {
   animation-delay: 0.4s;
+}
+
+/* ——— Категории (после преимуществ) ——— */
+.categories {
+  position: relative;
+  padding: clamp(4rem, 10vw, 7.5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--categories-bg);
+  color: var(--categories-ink);
+  scroll-margin-top: 5rem;
+}
+
+.categories__inner {
+  width: 100%;
+  max-width: min(var(--page-max), 100%);
+  margin-inline: auto;
+}
+
+.categories__title {
+  margin: 0 auto clamp(3rem, 6vw, 4.5rem);
+  max-width: 62rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 2.35vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--categories-ink);
+}
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.75rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.categories__card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  text-decoration: none;
+  color: #fff;
+  isolation: isolate;
+  box-shadow: 0 12px 40px rgba(26, 26, 28, 0.1);
+  transition: box-shadow 0.4s var(--ease-out), transform 0.45s var(--ease-out);
+}
+
+.categories__card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.categories__media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1);
+  transition: transform 0.65s var(--ease-out);
+}
+
+.categories__overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--categories-overlay);
+  transition: background 0.45s var(--ease-out);
+  z-index: 1;
+}
+
+.categories__label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.85vw, 1.25rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.35);
+}
+
+.categories__card:hover {
+  box-shadow: 0 18px 48px rgba(26, 26, 28, 0.16);
+  transform: translateY(-2px);
+}
+
+.categories__card:hover .categories__media {
+  transform: scale(1.06);
+}
+
+.categories__card:hover .categories__overlay {
+  background: var(--categories-overlay-hover);
+}
+
+.categories [data-reveal]:nth-child(1) {
+  animation-delay: 0.06s;
+}
+.categories [data-reveal]:nth-child(2) {
+  animation-delay: 0.14s;
+}
+.categories [data-reveal]:nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+@media (max-width: 900px) {
+  .categories__grid {
+    grid-template-columns: 1fr;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .categories__card {
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (max-width: 960px) {
