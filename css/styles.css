@@ -1,11 +1,12 @@
-/* Токены под референс + фото hero: тёплый беж, антрацит, пыльный синий акцент */
+/* Токены: беж hero, антракит; акцент — приглушённая терракота / глина (контраст к тёплым фасадам) */
 :root {
   --color-ink: #1a1a1c;
   --color-ink-soft: rgba(26, 26, 28, 0.88);
   --color-mist: rgba(255, 252, 247, 0.94);
-  --color-accent: #5c6d7e;
-  --color-accent-hover: #4a5a6a;
-  --color-accent-muted: rgba(92, 109, 126, 0.15);
+  --color-accent: #9a6b5c;
+  --color-accent-hover: #7d4f42;
+  --color-accent-soft: #b07d66;
+  --color-accent-muted: rgba(154, 107, 92, 0.14);
   --header-blur: 14px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-ui: "Manrope", system-ui, sans-serif;
