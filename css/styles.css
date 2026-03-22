@@ -252,34 +252,12 @@ a {
 }
 
 .hero__lead {
-  margin: 0 0 1.5rem;
+  margin: 0 0 2rem;
   max-width: 28rem;
   font-size: clamp(1rem, 1.65vw, 1.1875rem);
   font-weight: 500;
   line-height: 1.7;
   color: rgba(255, 252, 247, 0.88);
-}
-
-.hero__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 0.625rem;
-  margin: 0 0 1.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__chips li {
-  padding: 0.45rem 0.9rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(255, 252, 247, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.18);
-  backdrop-filter: blur(6px);
 }
 
 .hero__actions {
@@ -429,10 +407,6 @@ a {
 }
 [data-reveal]:nth-child(4) {
   animation-delay: 0.35s;
-}
-
-[data-reveal]:nth-child(5) {
-  animation-delay: 0.45s;
 }
 
 @keyframes revealIn {
