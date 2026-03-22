@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Измерение — кухни и шкафы на заказ | Уфа</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="header" id="header">
+      <a href="/" class="header__logo" data-reveal>Измерение</a>
+
+      <nav class="header__nav" id="nav" aria-label="Основное меню">
+        <a href="#works">Портфель</a>
+        <a href="#services">Услуги</a>
+        <a href="#process">Как работаем</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header__right">
+        <a class="header__phone" href="tel:+73471234567" data-reveal>+7 (347) 123-45-67</a>
+        <button
+          type="button"
+          class="header__burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Открыть меню"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" role="img" aria-label="Интерьер кухни в тёплом минималистичном стиле"></div>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow" data-reveal>Производство · Уфа</p>
+        <h1 class="hero__title" id="hero-title" data-reveal>
+          Кухни и встроенная мебель<br />
+          <span class="hero__title-line">на заказ</span>
+        </h1>
+        <p class="hero__lead" data-reveal>
+          Замер, проект, изготовление и монтаж — в одном стиле с вашим интерьером.
+        </p>
+
+        <div class="hero__actions" data-reveal>
+          <a class="btn btn--primary" href="#contacts">Запросить консультацию</a>
+          <button type="button" class="hero__play" id="heroPlay" aria-label="Смотреть видео о студии">
+            <span class="hero__play-ring" aria-hidden="true"></span>
+            <svg class="hero__play-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
