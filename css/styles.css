@@ -15,6 +15,11 @@
   --hero-play-ring-stroke: rgba(52, 38, 34, 0.96);
   --hero-play-disk-fill: rgba(154, 107, 92, 0.48);
   --hero-play-disk-fill-hover: rgba(125, 79, 66, 0.62);
+  /* Блок преимуществ: светлая плашка, бронза иконок в тон акценту */
+  --benefits-bg: #faf8f5;
+  --benefits-ink: #2c2a28;
+  --benefits-icon: #9a734d;
+  --benefits-icon-ring: rgba(26, 26, 28, 0.1);
 }
 
 *,
@@ -576,6 +581,105 @@ a {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ——— Преимущества (после hero) ——— */
+.benefits {
+  position: relative;
+  padding: clamp(3rem, 7vw, 5rem) clamp(1.25rem, 4vw, 3rem);
+  background: var(--benefits-bg);
+  color: var(--benefits-ink);
+  scroll-margin-top: 5rem;
+}
+
+.benefits__inner {
+  width: 100%;
+  max-width: min(72rem, 100%);
+  margin-inline: auto;
+}
+
+.benefits__title {
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--benefits-ink);
+  opacity: 0.92;
+}
+
+.benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.benefits__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.benefits__icon {
+  flex-shrink: 0;
+  width: clamp(3.5rem, 5.5vw, 4rem);
+  height: clamp(3.5rem, 5.5vw, 4rem);
+  border-radius: 50%;
+  border: 1px solid var(--benefits-icon-ring);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.benefits__icon svg {
+  width: 55%;
+  height: 55%;
+  color: var(--benefits-icon);
+}
+
+.benefits__text {
+  margin: 0;
+  font-size: clamp(0.9375rem, 1.35vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: rgba(44, 42, 40, 0.92);
+}
+
+.benefits [data-reveal]:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.benefits [data-reveal]:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.benefits [data-reveal]:nth-child(3) {
+  animation-delay: 0.19s;
+}
+.benefits [data-reveal]:nth-child(4) {
+  animation-delay: 0.26s;
+}
+.benefits [data-reveal]:nth-child(5) {
+  animation-delay: 0.33s;
+}
+.benefits [data-reveal]:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+@media (max-width: 960px) {
+  .benefits__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .benefits__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits__item {
+    align-items: flex-start;
   }
 }
 
