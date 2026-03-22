@@ -411,12 +411,15 @@ a {
   stroke: var(--hero-play-ring-stroke);
 }
 
-.hero__play-orbit-text {
+.hero__play-orbit-chars {
+  pointer-events: none;
+}
+
+.hero__play-orbit-char {
   font-family: var(--font-ui);
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
-  word-spacing: 0;
   text-transform: uppercase;
   fill: rgba(255, 252, 247, 0.95);
   text-rendering: geometricPrecision;

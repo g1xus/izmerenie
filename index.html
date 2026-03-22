@@ -94,16 +94,8 @@
                   fill="none"
                   stroke-width="40"
                 />
-                <!-- textLength подставляет main.js по getTotalLength() — стабильно в Safari iOS -->
-                <text
-                  class="hero__play-orbit-text"
-                  textLength="502.655"
-                  lengthAdjust="spacingAndGlyphs"
-                >
-                  <textPath href="#heroPlayTextPath" startOffset="0%">
-                    ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ ЗА 1 МИН
-                  </textPath>
-                </text>
+                <!-- Буквы по кругу рисует JS (Safari iOS не применяет textLength к textPath) -->
+                <g id="heroPlayOrbitChars" class="hero__play-orbit-chars"></g>
               </g>
               <circle class="hero__play-center-disk" cx="100" cy="100" r="62" />
             </svg>

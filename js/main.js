@@ -35,37 +35,76 @@
     });
   }
 
-  /* Кольцо текста у кнопки play: textLength в единицах пути (иначе на iOS остаётся зазор) */
-  (function initHeroPlayOrbitText() {
+  /* Кольцо текста: каждая буква на точке пути — работает в Safari iOS (textPath+textLength там багуют) */
+  (function initHeroPlayOrbitChars() {
     const path = document.getElementById("heroPlayTextPath");
-    const textEl = document.querySelector(".hero__play-orbit-text");
-    if (!path || !textEl) return;
+    const container = document.getElementById("heroPlayOrbitChars");
+    const phrase = "ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ ЗА 1 МИН";
+    const NS = "http://www.w3.org/2000/svg";
 
-    function applyTextLengthAlongPath() {
+    if (!path || !container) return;
+
+    function tangentAngleAt(dist, pathLen) {
+      const delta = Math.max(0.35, pathLen * 0.003);
+      const d0 = Math.max(0, dist - delta);
+      const d1 = Math.min(pathLen - 0.001, dist + delta);
+      const p0 = path.getPointAtLength(d0);
+      const p1 = path.getPointAtLength(d1);
+      return (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
+    }
+
+    function renderOrbitChars() {
+      let pathLen;
       try {
-        const len = path.getTotalLength();
-        if (len > 0) {
-          textEl.setAttribute("textLength", len.toFixed(2));
-          textEl.setAttribute("lengthAdjust", "spacingAndGlyphs");
-        }
+        pathLen = path.getTotalLength();
       } catch (_) {
-        /* старые движки без getTotalLength */
+        return;
+      }
+      if (!pathLen) return;
+
+      const chars = Array.from(phrase);
+      const n = chars.length;
+      container.replaceChildren();
+
+      for (let i = 0; i < n; i += 1) {
+        const ch = chars[i];
+        const t = (i + 0.5) / n;
+        const dist = t * pathLen;
+        const p = path.getPointAtLength(dist);
+        const angle = tangentAngleAt(dist, pathLen);
+
+        const te = document.createElementNS(NS, "text");
+        te.setAttribute("class", "hero__play-orbit-char");
+        te.setAttribute("x", "0");
+        te.setAttribute("y", "0");
+        te.setAttribute("text-anchor", "middle");
+        te.setAttribute("dominant-baseline", "central");
+        te.setAttribute(
+          "transform",
+          `translate(${p.x.toFixed(3)}, ${p.y.toFixed(3)}) rotate(${angle.toFixed(2)})`
+        );
+        te.textContent = ch;
+        container.appendChild(te);
       }
     }
 
-    applyTextLengthAlongPath();
+    function scheduleRender() {
+      renderOrbitChars();
+    }
+
+    scheduleRender();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        applyTextLengthAlongPath();
+        scheduleRender();
         requestAnimationFrame(() => {
-          applyTextLengthAlongPath();
-          requestAnimationFrame(applyTextLengthAlongPath);
+          scheduleRender();
+          requestAnimationFrame(scheduleRender);
         });
       });
     }
-    window.addEventListener("resize", applyTextLengthAlongPath, { passive: true });
+    window.addEventListener("resize", scheduleRender, { passive: true });
     if (heroPlay && typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(applyTextLengthAlongPath);
+      const ro = new ResizeObserver(scheduleRender);
       ro.observe(heroPlay);
     }
   })();
