@@ -94,11 +94,11 @@
                   fill="none"
                   stroke-width="40"
                 />
-                <!-- textLength = длина окружности 2πr, r=80 в viewBox; равномерные промежутки по кругу -->
+                <!-- textLength подставляет main.js по getTotalLength() — стабильно в Safari iOS -->
                 <text
                   class="hero__play-orbit-text"
                   textLength="502.655"
-                  lengthAdjust="spacing"
+                  lengthAdjust="spacingAndGlyphs"
                 >
                   <textPath href="#heroPlayTextPath" startOffset="0%">
                     ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ ЗА 1 МИН

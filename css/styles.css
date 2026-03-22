@@ -379,6 +379,8 @@ a {
   box-shadow: none;
   filter: drop-shadow(0 16px 48px rgba(32, 20, 18, 0.38));
   transition: transform 0.35s var(--ease-out), filter 0.3s ease;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .hero__play:hover {
@@ -414,6 +416,7 @@ a {
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
+  word-spacing: 0;
   text-transform: uppercase;
   fill: rgba(255, 252, 247, 0.95);
   text-rendering: geometricPrecision;

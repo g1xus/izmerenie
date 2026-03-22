@@ -35,6 +35,41 @@
     });
   }
 
+  /* Кольцо текста у кнопки play: textLength в единицах пути (иначе на iOS остаётся зазор) */
+  (function initHeroPlayOrbitText() {
+    const path = document.getElementById("heroPlayTextPath");
+    const textEl = document.querySelector(".hero__play-orbit-text");
+    if (!path || !textEl) return;
+
+    function applyTextLengthAlongPath() {
+      try {
+        const len = path.getTotalLength();
+        if (len > 0) {
+          textEl.setAttribute("textLength", len.toFixed(2));
+          textEl.setAttribute("lengthAdjust", "spacingAndGlyphs");
+        }
+      } catch (_) {
+        /* старые движки без getTotalLength */
+      }
+    }
+
+    applyTextLengthAlongPath();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        applyTextLengthAlongPath();
+        requestAnimationFrame(() => {
+          applyTextLengthAlongPath();
+          requestAnimationFrame(applyTextLengthAlongPath);
+        });
+      });
+    }
+    window.addEventListener("resize", applyTextLengthAlongPath, { passive: true });
+    if (heroPlay && typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(applyTextLengthAlongPath);
+      ro.observe(heroPlay);
+    }
+  })();
+
   /* ——— Калькулятор кухни ——— */
   const QUIZ_STEPS = [
     {
