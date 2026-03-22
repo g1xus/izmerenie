@@ -174,6 +174,7 @@ a {
   display: flex;
   align-items: flex-end;
   padding: clamp(6rem, 12vw, 8rem) clamp(1.25rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4rem);
+  padding-right: clamp(6rem, 14vw, 11rem);
   overflow: hidden;
 }
 
@@ -292,10 +293,15 @@ a {
   outline-offset: 3px;
 }
 
+/* Play: справа, по вертикали по центру hero, крупный размер */
 .hero__play {
-  position: relative;
-  width: 56px;
-  height: 56px;
+  position: absolute;
+  right: clamp(1.25rem, 4vw, 3.5rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: clamp(88px, 11vw, 112px);
+  height: clamp(88px, 11vw, 112px);
   padding: 0;
   border: none;
   border-radius: 50%;
@@ -310,7 +316,7 @@ a {
 
 .hero__play:hover {
   background: rgba(0, 0, 0, 0.5);
-  transform: scale(1.05);
+  transform: translateY(-50%) scale(1.05);
 }
 
 .hero__play:focus-visible {
@@ -327,7 +333,10 @@ a {
 }
 
 .hero__play-icon {
-  margin-left: 3px;
+  width: 36%;
+  height: 36%;
+  margin-left: 4%;
+  flex-shrink: 0;
 }
 
 /* Появление контента */
@@ -400,6 +409,26 @@ a {
 
   .header__burger {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-right: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .hero__play {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: clamp(5rem, 22vw, 7rem);
+    transform: translateX(-50%);
+    width: clamp(76px, 22vw, 96px);
+    height: clamp(76px, 22vw, 96px);
+  }
+
+  .hero__play:hover {
+    transform: translateX(-50%) scale(1.05);
   }
 }
 
