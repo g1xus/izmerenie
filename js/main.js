@@ -39,7 +39,7 @@
   (function initHeroPlayOrbitChars() {
     const path = document.getElementById("heroPlayTextPath");
     const container = document.getElementById("heroPlayOrbitChars");
-    const phrase = "ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ ЗА 1 МИН";
+    const phrase = "ПОСМОТРИТЕ КАК ПРОИЗВОДИТСЯ МЕБЕЛЬ ЗА 1 МИН • ";
     const NS = "http://www.w3.org/2000/svg";
 
     if (!path || !container) return;
