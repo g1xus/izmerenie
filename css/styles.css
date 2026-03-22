@@ -380,11 +380,13 @@ a {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
+/* Треугольник в SVG визуально «тяжелее» справа — без margin-left, лёгкий сдвиг влево/вверх */
 .hero__play-icon {
-  width: 34%;
-  height: 34%;
-  margin-left: 5%;
+  width: 32%;
+  height: 32%;
   flex-shrink: 0;
+  display: block;
+  transform: translate(-8%, -2px);
 }
 
 .hero__play-caption {
