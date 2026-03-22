@@ -43,27 +43,38 @@
       <div class="hero__bg" role="img" aria-label="Интерьер кухни в тёплом минималистичном стиле"></div>
       <div class="hero__scrim" aria-hidden="true"></div>
 
-      <div class="hero__content">
-        <p class="hero__eyebrow" data-reveal>Производство · Уфа</p>
-        <h1 class="hero__title" id="hero-title" data-reveal>
-          Кухни и встроенная мебель<br />
-          <span class="hero__title-line">на заказ</span>
-        </h1>
-        <p class="hero__lead" data-reveal>
-          Замер, проект, изготовление и монтаж — в одном стиле с вашим интерьером.
-        </p>
+      <div class="hero__grid">
+        <div class="hero__content">
+          <p class="hero__eyebrow" data-reveal>Производство · Уфа</p>
+          <h1 class="hero__title" id="hero-title" data-reveal>
+            Кухни и встроенная мебель<br />
+            <span class="hero__title-line">на заказ</span>
+          </h1>
+          <p class="hero__lead" data-reveal>
+            Замер, проект, изготовление и монтаж — в одном стиле с вашим интерьером.
+          </p>
 
-        <div class="hero__actions" data-reveal>
-          <a class="btn btn--primary" href="#contacts">Запросить консультацию</a>
+          <ul class="hero__chips" data-reveal aria-label="Преимущества">
+            <li>Проект и смета</li>
+            <li>Своё производство</li>
+            <li>Монтаж под ключ</li>
+          </ul>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary btn--hero" href="#contacts">Запросить консультацию</a>
+          </div>
         </div>
-      </div>
 
-      <button type="button" class="hero__play" id="heroPlay" aria-label="Смотреть видео о студии">
-        <span class="hero__play-ring" aria-hidden="true"></span>
-        <svg class="hero__play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
-        </svg>
-      </button>
+        <aside class="hero__aside" data-reveal aria-label="Видео о студии">
+          <button type="button" class="hero__play" id="heroPlay" aria-label="Смотреть видео о студии">
+            <span class="hero__play-ring" aria-hidden="true"></span>
+            <svg class="hero__play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M8 5v14l11-7-11-7z" fill="currentColor" />
+            </svg>
+          </button>
+          <p class="hero__play-caption">Смотреть видео <span class="hero__play-time">~1 мин</span></p>
+        </aside>
+      </div>
     </section>
 
     <section id="works" class="stub stub--a" aria-label="Портфель"></section>
