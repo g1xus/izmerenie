@@ -97,7 +97,6 @@
   const btnBack = document.getElementById("calcBtnBack");
   const btnNext = document.getElementById("calcBtnNext");
   const leadForm = document.getElementById("calcLeadForm");
-  const estimateText = document.getElementById("calcEstimateText");
   const timerDisplay = document.getElementById("calcTimerDisplay");
   const timerCloseBtn = document.getElementById("calcTimerClose");
 
@@ -162,12 +161,6 @@
       if (bodyLead) bodyLead.hidden = false;
       if (bodyTimer) bodyTimer.hidden = true;
       panel.setAttribute("aria-labelledby", "calcLeadTitle");
-      const est = computeEstimate();
-      if (estimateText) {
-        estimateText.textContent = est
-          ? `Предварительный диапазон: от ${est.min.toLocaleString("ru-RU")} до ${est.max.toLocaleString("ru-RU")} ₽ (не оферта).`
-          : "";
-      }
       const nameInput = document.getElementById("calcLeadName");
       if (nameInput) nameInput.focus();
     } else if (view === "timer") {
