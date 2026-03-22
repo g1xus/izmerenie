@@ -430,3 +430,18 @@ a {
     transform: none;
   }
 }
+
+/* Заглушки под будущие блоки — чтобы был скролл */
+.stub {
+  min-height: 72vh;
+  scroll-margin-top: 5rem;
+  color: var(--color-ink);
+}
+
+.stub--a {
+  background: #f4efe9;
+}
+
+.stub--b {
+  background: #ebe3da;
+}
