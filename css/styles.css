@@ -11,6 +11,8 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --font-ui: "Manrope", system-ui, sans-serif;
   --font-display: "Unbounded", var(--font-ui);
+  /* Общая сетка: hero, преимущества и дальше — одна вертикаль */
+  --page-max: 96rem;
   /* Hero play: тёплый тон вместо чистого чёрного — в линию с акцентом */
   --hero-play-ring-stroke: rgba(52, 38, 34, 0.96);
   --hero-play-disk-fill: rgba(154, 107, 92, 0.48);
@@ -223,7 +225,7 @@ a {
   align-items: end;
   gap: clamp(2rem, 8vw, 6rem);
   width: 100%;
-  max-width: min(96rem, 100%);
+  max-width: min(var(--page-max), 100%);
   margin-inline: auto;
 }
 
@@ -595,7 +597,7 @@ a {
 
 .benefits__inner {
   width: 100%;
-  max-width: min(72rem, 100%);
+  max-width: min(var(--page-max), 100%);
   margin-inline: auto;
 }
 
