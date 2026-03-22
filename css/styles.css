@@ -870,21 +870,6 @@ a {
   }
 }
 
-/* Заглушки под будущие блоки — чтобы был скролл */
-.stub {
-  min-height: 80vh;
-  scroll-margin-top: 5rem;
-  color: var(--color-ink);
-}
-
-.stub--a {
-  background: #f4efe9;
-}
-
-.stub--b {
-  background: #ebe3da;
-}
-
 /* ——— Footer (в линию с header: антракит, терракота, типографика) ——— */
 .footer {
   position: relative;
