@@ -278,6 +278,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 48px;
   padding: 0 1.75rem;
   font-family: var(--font-ui);
@@ -305,6 +306,17 @@ a {
 .btn--primary:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
+}
+
+.btn__arrow {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.btn--primary:hover .btn__arrow {
+  transform: translateX(4px);
 }
 
 .hero__aside {
