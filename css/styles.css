@@ -471,10 +471,11 @@ a {
 
   .hero__aside {
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     gap: 1.25rem;
     padding-bottom: 0;
+    width: 100%;
   }
 
   .hero__play-caption {
